@@ -145,6 +145,16 @@ a.card:hover{transform:translateY(-4px);border-color:var(--bronze)}
 .quote .stars{color:var(--orange);letter-spacing:.2em;font-size:1.2rem}
 .quote p{max-width:none;font-size:1.02rem}
 .quote cite{font:600 .85rem/1 var(--label);letter-spacing:.1em;text-transform:uppercase;font-style:normal;color:var(--accent-text)}
+.qs{max-width:880px;margin:0 auto}
+.qs-track{display:grid}
+.qs-slide{grid-area:1/1;margin:0!important;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+.qs-slide.is-on{opacity:1;visibility:visible}
+.qs-nav{display:flex;justify-content:center;align-items:center;gap:1.1rem;margin-top:1.3rem}
+.qs-arrow{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--orange);background:transparent;color:var(--ink);font:400 1.5rem/1 var(--body);cursor:pointer;display:grid;place-items:center;padding:0 0 .15rem}
+.qs-dots{display:flex;gap:.7rem}
+.qs-dots button{width:11px;height:11px;border-radius:50%;border:0;background:var(--line);cursor:pointer;padding:0}
+.qs-dots button[aria-current=true]{background:var(--orange)}
+@media(prefers-reduced-motion:reduce){.qs-slide{transition:none}}
 
 /* Aktuelles */
 .news{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.4rem}
@@ -546,13 +556,33 @@ footer svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1
   </div></section>
 
   <section class="band bg-tex"><div class="wrap">
-    <figure class="quote" style="margin-inline:auto">
+<div class="qs" id="qs" role="region" aria-roledescription="Karussell" aria-label="Rezensionen">
+      <div class="qs-track">
+    <figure class="quote qs-slide is-on">
       <div class="stars" aria-label="5 von 5 Sternen">★★★★★</div>
       <p style="margin-top:1rem">Das Besondere an Frau Dr. Simone Toelstede ist, dass sie in Lebensmittelchemie promoviert hat und in diesem Zweig einen sehr alternativen und eigenen Weg einnahm, bevor sie zur Heilpraktikerin wurde. Daher greift ihr Blick sehr tief, und ihre Wahrnehmung der individuellen Ursachen der Beschwerden fällt recht wissenschaftlich aus. Man spürt in jeder Sitzung ihr großes Engagement und die ganzheitliche Fürsorge ihrer Arbeitsweise.</p>
       <p>Nach Blutanalysen erhielt ich von ihr sehr viel Inspiration zu Ernährung und Ergänzungsmitteln, die mir tagtäglich helfen. Die Körperarbeit von Frau Toelstede beeindruckt mich immer wieder, da sie sehr ausgefallene Grifftechniken anwendet und dabei sehr feinfühlig handelt. Ihr Wissen und Verständnis von Körper, Geist und Seele und deren wechselseitiger Wirkung motiviert sehr. Nach den Sitzungen bin ich immer entspannt, gelassen und voller Freude, in dieses angenehme, wohltuende und „neuartige“ Körpergefühl hineinzuleben.</p>
       <p>Aus meiner Warte sage ich, dass Frau Dr. Simone Toelstede eine großartige Heilpraktikerin ist, und zwar mit Verstand, Herz und Hand … von ihrer Sorte brauchen wir mehr in unserem Land.</p>
       <cite>Bettina D.</cite>
     </figure>
+    <figure class="quote qs-slide">
+      <div class="stars" aria-label="5 von 5 Sternen">★★★★★</div>
+      <p style="margin-top:1rem">Als Lebensmittelchemikerin ist Frau Toelstede Expertin der Stoffwechselprozesse im Körper. Dies in Kombination mit ihrem Wissen über vielfältige, auch innovative Behandlungsweisen macht sie in ihrem Fach so überzeugend.</p>
+      <p>Nach detaillierter Diagnose auf Basis von Laborwerten schlägt sie einen durchdachten Therapieplan vor, lässt mir aber die Entscheidung, ob mir die Methode entspricht. Sie gibt nie auf sondern findet immer noch weitere Behandlungsmöglichkeiten.</p>
+      <p>Meine Fragen beantwortet sie höchst kompetent und geduldig.</p>
+      <p>Sie weiß um das Zusammenspiel von Körper und Psyche und berücksichtigt dies bei den vorgeschlagenen Therapien. In ihrer offenen, zugewandten Art begleitet sie mich durch meine Krankheitszeit, macht mir immer wieder Mut und freut sich über alle Fortschritte mit.</p>
+      <p>Sie ist sehr hilfsbereit, immer verfügbar, wenn ich sie brauche, und macht auch Hausbesuche, was für mich (derzeit wohnungsgebunden) extrem wichtig ist.</p>
+      <p>Ich fühle mich bei ihr rundum in sehr guten Händen.</p>
+      <cite>Anonym</cite>
+    </figure>
+    <figure class="quote qs-slide">
+      <div class="stars" aria-label="5 von 5 Sternen">★★★★★</div>
+      <p style="margin-top:1rem">Super freundliche Heilpraktikerin, die meine persönliche Situation als Studentin mit bedacht hat und die Therapie entsprechend angepasst hat. Offen, hilfsbereit und lösungsorientiert. Ich bin begeistert.</p>
+      <cite>Anonym</cite>
+    </figure>
+      </div>
+      <div class="qs-nav"><button type="button" class="qs-arrow" data-d="-1" aria-label="Vorherige Rezension">‹</button><div class="qs-dots"></div><button type="button" class="qs-arrow" data-d="1" aria-label="Nächste Rezension">›</button></div>
+    </div>
   </div></section>
 
   <section class="band bg-white" id="news"><div class="wrap">
@@ -1164,5 +1194,19 @@ F.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)re
 })();
 </script>
 
+<script>
+(function(){
+  var box=document.getElementById('qs');if(!box)return;
+  var sl=[].slice.call(box.querySelectorAll('.qs-slide')),dots=box.querySelector('.qs-dots'),cur=0,t=null,pause=false;
+  if(sl.length<2){box.querySelector('.qs-nav').hidden=true;return}
+  sl.forEach(function(_,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Rezension '+(k+1)+' anzeigen');b.addEventListener('click',function(){go(k,true)});dots.appendChild(b)});
+  function go(k,user){cur=(k+sl.length)%sl.length;sl.forEach(function(s,n){s.classList.toggle('is-on',n===cur);s.setAttribute('aria-hidden',n===cur?'false':'true')});[].forEach.call(dots.children,function(d,n){d.setAttribute('aria-current',n===cur?'true':'false')});if(user)restart()}
+  box.querySelectorAll('.qs-arrow').forEach(function(a){a.addEventListener('click',function(){go(cur+(+a.dataset.d),true)})});
+  function restart(){clearInterval(t);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;t=setInterval(function(){if(!pause&&!document.hidden)go(cur+1)},9000)}
+  box.addEventListener('mouseenter',function(){pause=true});box.addEventListener('mouseleave',function(){pause=false});
+  box.addEventListener('focusin',function(){pause=true});box.addEventListener('focusout',function(){pause=false});
+  go(0);restart();
+})();
+</script>
 </body>
 </html>
